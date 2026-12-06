@@ -367,6 +367,10 @@ def apply(flat, edits):
     d = orig(G + "DATA.DAT")
     edits[G + "DATA.DAT"].update(credits.patch(lambda n: datadat.get(d, n)))
     edits[G + "DATA.DAT"]["chips/chips01.bmp"] = binder(datadat.get(d, "chips/chips01.bmp"))
+    import castgfx  # P14: title slideshow captions (issue #2)
+    import dat
+    m = orig(G + "MAP.DAT")
+    edits.setdefault(G + "MAP.DAT", {}).update(castgfx.patch(lambda i: dat.entry(m, i)))
     for arc in (G + "DATA.DAT", U + "DATA_BOOT.DAT"):  # entry sizes must not change (png_bytes)
         d = orig(arc)
         bad = [n for n, b in edits[arc].items() if len(b) != len(datadat.get(d, n))]

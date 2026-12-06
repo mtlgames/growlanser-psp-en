@@ -205,7 +205,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   4. Gaps left (non-blocking, never reached in game): shops (handler not found: boot.sys.0169 "Buy & Equip" etc.
      unmeasured), GL CARDS / binder, other units' max stats, singular qty, UPD.UPD on screen, captions scen010.0114
      / scen014.0003 (mid-scene), place popup, battle messages.
-- **Open bugs:** #1 (2026-11-23) Vita: black screen at boot, back to XMB; PPSSPP fine. Fix candidate (2026-11-24,
+- **Open bugs:** #2 (2026-12-06, PSP-3000, v1.0.1): (a) title slideshow (3rd attract demo) captions Japanese ->
+  fixed 2026-12-07: P14 `tools/castgfx.py` (D23), checked in PPSSPP (work/qa/issue2_en), not yet released.
+  (b) op1.pmf lags on real PSP, op2 fine. Not reproducible in PPSSPP; pmflogo re-encodes only the two logo spans
+  (~51 s, ~105 s) as Main 2.1, 1 ref, no B-frames. Need from reporter: does clean JP op1 lag too, whole movie or
+  only near the logo. Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
+  = a .cmd wrapper that drops it, passed as `--emu` / `PPSSPP_HEADLESS` (kill leftover PPSSPPHeadless after runs).
+  #1 (2026-11-23) Vita: black screen at boot, back to XMB; PPSSPP fine. Fix candidate (2026-11-24,
   `insert.move_buffers`): the 156 KB BSS growth pushed the fixed 16000 KB newlib heap 156 KB higher into the user
   RAM real hardware needs (PPSSPP HLEs codecs); heap now 15844 KB, ends at 0x09D4B000 as the original (RAM dump
   work/qa/ram_heap; 4.3 MB of heap still free at the first dialogue). Not hardware-verified; second suspect: the

@@ -19,6 +19,7 @@ by offset), `tools/gfxsweep.py` (sector archive -> deduped sheets; from the PS1 
 | P11 | Magic-class tutorial picture of a status screen: equipment ウィザードロッド / 厚手の服 / ミラーピアス, the element+affinity grid (炎 風 聖 / 冷 雷 闇 / 地 物 精 with 急所 半減 弱点 普通 吸収 無効) | GLB.DAT `B08_01B` (front layer, over `B08_01A`), zoomed work/x/b08b.png | GLB 8bpp | G7 |
 | P13 | PS1-style credits pages: CAST role／actor in Japanese (ティピ／豊口 めぐみ...) over romanized lines, English staff headings, JP staff lines (開発 キャリアソフト, 著作 アトラス／キャリアソフト...), plus the kana/Latin glyph atlas with a ready "プレイヤー／" block (PS1 G6, used there for the credits player line) and 4 more katakana rows; every block twice side by side (two shades) | MAP.DAT entry 1325 (260 sectors, 8bpp, 256 px rows, no CLUT in the entry; `textfind.py dat --stride 256` hit, rendered work/x/m1325_all.png). Whether the PSP draws these or the DATA.DAT stf*.bmp (P5): check with `gedump.py` at the credits in phase 8 | 8bpp 256 px | G5, G6 |
 | P12 | Big 仮 ("placeholder") stamp over a portrait close-up | GLB.DAT `V49` (same art as `V41` without the stamp); guess: unused placeholder, confirm on screen in phase 8 | GLB 8bpp | - |
+| P14 | Title slideshow (3rd attract demo, cross at the title cycles op1, op2, slideshow; issue #2): 15 portraits with captions (name, "cv: actor", 2-3 lines) | MAP.DAT pairs 1290/1291..1318/1319 (found by tracing sceIoLseek/ReadAsync during the slideshow: MAP.DAT + GLB O* backgrounds); header records -> two same-size 8bpp rects per caption, shadow then text (Melfie: one 168x160 rect, text on top) | 8bpp linear, gray-ramp CLUT 3 | - |
 | P9 | Movies: "GROWLANSER" logo with the katakana subtitle グローランサー, twice per movie (~51 s over clouds, ~105 s at the end) | `USRDIR/op1.pmf`, `op2.pmf` (ffmpeg 1 frame / 3 s, work/pmf/op{1,2}_all.png); two cuts of the opening | PSMF H.264 | G8 |
 | P10 | XMB and save icons: logo with the subtitle グローランサー (+ tiny English blurb) | `PSP_GAME/ICON0.PNG`, `PIC0.PNG`, `USRDIR/GR_SAVE_ICON0.PNG`, `GR_SAVE_PIC1.PNG` (+ the GR_SAVE_* copies in DATA.DAT and DATA_BOOT.DAT); PARAM.SFO title グローランサー (text, `sfo.py`) | PNG | - |
 
@@ -26,6 +27,9 @@ P7 spellings conflict with the glossary (Elliot, Luise, Richard: PS1 D9); redraw
 default (non-blocking question in status.md). Done in `gfx.face_plates` (session 15): plates are 72x12 (top row
 5/4, text rows 1-8 on a 4/3 gradient, ink 1, antialias 2/3), found by their top row; chr_face.bmp col 0 at (0, 80+12k),
 col 1 at x 80 (AMELIA/RICHART/N.P.C. at y 186/196/208), chr_face_frd.bmp at x 72.
+P14: `tools/castgfx.py` (D23) redraws both layers in Liberation Sans, levels mapped through each slide's CLUT 3
+(index = level 0-31 on the PS1 cast; Amelia/Melfie/Justin use 193-254 with index 4 = black background). Verified in
+PPSSPP: work/qa/issue2_en (all 15 slides).
 P9: `tools/pmflogo.py` re-encodes the logo GOPs (op1 1468-1639 + 2995-3131, op2 1478-1666 + 3011-3188; one QP per
 GOP, 28-34) and shipped from session 16 (`gfx.apply`). Every AU must keep its original offset and size: pooling
 bytes across a GOP (PTS-packet starts kept) decoded clean in ffmpeg but PPSSPP smeared from the first edited GOP and
