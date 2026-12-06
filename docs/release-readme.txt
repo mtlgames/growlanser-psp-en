@@ -25,6 +25,8 @@ Notes
 -----
 - Tested in PPSSPP. Start from a cold boot: a savestate made on the Japanese game keeps the old code and font.
   Saves carry over.
+- v1.0.3: the character slideshow (third title demo: press cross at the title to cycle the intros) now has
+  English captions (issue #2).
 - v1.0.2: fixes the black screen on PS Vita (Adrenaline) and real hardware (issue #1). EBOOT.BIN is now the
   decrypted, patched game code, which custom firmware (Adrenaline, PRO, ARK) loads; the re-signed EBOOT of v1.0 and
   v1.0.1 did not load there. Confirmed booting on a Vita with Adrenaline 6.61.
@@ -36,4 +38,5 @@ Credits
 Translation, tools and hacking: minhnhattonthat, made with extensive AI assistance (Claude by Anthropic). Script
 shared with the PS1 translation (growlanser-en).
 Thanks to sgtf0xx for reporting and testing the real-hardware black screen (issue #1).
+Thanks to chaossilence for reporting the untranslated character slideshow (issue #2).
 Growlanser is (c) Atlus. This project is not affiliated with them.
