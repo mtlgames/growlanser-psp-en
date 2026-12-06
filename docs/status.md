@@ -206,7 +206,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
      unmeasured), GL CARDS / binder, other units' max stats, singular qty, UPD.UPD on screen, captions scen010.0114
      / scen014.0003 (mid-scene), place popup, battle messages.
 - **Open bugs:** #2 (2026-12-06, PSP-3000, v1.0.1): (a) title slideshow (3rd attract demo) captions Japanese ->
-  fixed 2026-12-07: P14 `tools/castgfx.py` (D23), checked in PPSSPP (work/qa/issue2_en), not yet released.
+  fixed 2026-12-07: P14 `tools/castgfx.py` (D23), checked in PPSSPP (work/qa/issue2_en), released v1.0.3 (D24), reporter credited; issue comment posted
+  2026-12-07 asking about (b).
   (b) op1.pmf lags on real PSP, op2 fine. Not reproducible in PPSSPP; pmflogo re-encodes only the two logo spans
   (~51 s, ~105 s) as Main 2.1, 1 ref, no B-frames. Need from reporter: does clean JP op1 lag too, whole movie or
   only near the logo. Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
