@@ -35,6 +35,11 @@ GOP, 28-34) and shipped from session 16 (`gfx.apply`). Every AU must keep its or
 bytes across a GOP (PTS-packet starts kept) decoded clean in ffmpeg but PPSSPP smeared from the first edited GOP and
 cut the movie short. Near-static ~40-byte AUs where x264's all-skip slice is a byte longer keep the original AU.
 Verified in PPSSPP: work/qa/pmf_full (idle attract: op1 at f3300-9750, op2 at f13000-19350, both logos clean).
+Hardware envelope (issue #2, op1 lagged on a PSP-3000, op2 did not, clean JP smooth): the source encoder never
+emits a MV beyond +-16 px per axis (0 of 880k blocks); x264 at level 2.1 reached 254 px. op1's edited GOPs carried
+~2.6 KB/frame (QP 28) vs op2's <= 1.5 KB/frame. Everything else matched (same AU sizes into sceVideocodec under the
+real sceMpeg_library LLE, same IO, same game CPU profile, no ffmpeg debug warnings). Now: `mvrange=32` (x264's
+floor; MVs <= ~40 px) and MAX_BPF = 1536 x264 bytes/frame (op1 logo GOPs QP 34). Untested on hardware.
 
 ## Swept, no Japanese (all static sources covered)
 - DATA.DAT BMPs: MESWDA0a, STICN02a, autoall, spot, test_gr256, visual1-5 (gallery thumbnails), yuko00-02,

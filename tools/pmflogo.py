@@ -30,6 +30,7 @@ FIGURE = (21 / 175, 85 / 175, 11 / 175)
 PLAIN = (2 / 190, 72 / 190, 13 / 190)
 PAD = 2
 DARK = 110
+MAX_BPF = 1536  # x264 bytes per frame in an edited GOP: op2's densest, played clean on a PSP-3000 (issue #2)
 # the logo spans (frame a..b-1; a full scan of the red bar also hits fire and red hair, so only these are cleaned)
 WINDOWS = {"op1.pmf": [(1500, 1650, FIGURE), (3020, 3120, PLAIN)],
            "op2.pmf": [(1515, 1654, FIGURE), (3035, 3165, PLAIN)]}  # op2 1654 = the cut to Melfie
@@ -342,8 +343,10 @@ def decode(path, a, b):
 def encode(frames, qp):
     """x264 Annex B for the frames at a constant QP: one IDR then P, 1 ref, CABAC, Main 2.1, full range."""
     # one QP: libx264 ignores qpfile (CLI only) and its q= zones gave odd sizes
+    # mvrange=32: the source encoder never exceeds +-16 px per axis; x264's default (level 2.1) reaches 256, x264's
+    # floor is 32 (issue #2: the long-MV GOPs lagged on a PSP-3000)
     p = ("psy=0:chroma-qp-offset=0:weightp=0:aud=1:keyint=9999:min-keyint=9999:scenecut=0:bframes=0:ref=1:"
-         f"8x8dct=0:slices=1:deblock=0,0:qp={qp}")
+         f"8x8dct=0:slices=1:deblock=0,0:mvrange=32:qp={qp}")
     r = subprocess.run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r",
                         "30000/1001", "-i", "-", "-c:v", "libx264", "-profile:v", "main", "-level", "2.1",
                         "-pix_fmt", "yuvj420p", "-x264-params", p, "-f", "h264", "-"], cwd=OUT,
@@ -354,14 +357,20 @@ def encode(frames, qp):
 def fit_gop(es, au, g, end, frames):
     """The lowest even QP at which every AU fits its original size. A tiny P AU that overflows (a near-static frame:
     x264's all-skip slice can be a byte longer than the original's) keeps its original AU, and x264 gets the frame
-    before it again so its references match what the player shows. (GOP bytes, QP)."""
+    before it again so its references match what the player shows. (GOP bytes, QP).
+    Also at most MAX_BPF x264 bytes per frame (issue #2): op1's GOPs at ~2.6 KB/frame lagged on a PSP-3000, op2's
+    at <= 1.5 KB/frame played clean there."""
     q, keep = 20, set()
     while q <= 50:
         for k in sorted(keep):
             frames[k] = frames[k - 1]
-        new, over = build_gop(es, au, g, end, encode(frames, q), keep)
-        if not over:
+        h264 = encode(frames, q)
+        new, over = build_gop(es, au, g, end, h264, keep)
+        if not over and len(h264) <= MAX_BPF * (end - g):
             return new, q
+        if not over:
+            q += 2
+            continue
         tiny = {k for k in over if k and au[g + k + 1] - au[g + k] <= 80}
         keep |= tiny
         q += 0 if tiny else 2
