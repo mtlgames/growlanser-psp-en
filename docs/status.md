@@ -212,7 +212,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   until Luise's spell (~57 s = just after the first edited span, 49-55 s). Fix 2026-12-08 (D25, docs/re/graphics.md
   "Hardware envelope"): pmflogo mvrange=32 + MAX_BPF 1536 -> op1 logo GOPs QP 34, PPSSPP clean
   (work/qa/issue2_lag). **Needs a PSP-3000 test by the reporter** before closing: pre-release `issue2-test` + comment posted
-  2026-12-08 (D26); waiting. Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
+  2026-12-08 (D26). Reporter: better, still lags at 3 s, 48 s (edited span starts 49.0 s), 1:02-1:05 (unedited bytes).
+  -> D27 (build da7c8bc8): op1 shipped unedited (pmflogo.patched skips it), plus (c) HOME quit dialog English
+  (sceImposeSetLanguageMode a0=1 at 0x088CAA08; PPSSPP has no HOME dialog, so unverified there). Smoke OK.
+  **Next:** user OK to post a second test patch + comment; ask the reporter to compare 3 s / 1:02 with the clean JP. Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
   = a .cmd wrapper that drops it, passed as `--emu` / `PPSSPP_HEADLESS` (kill leftover PPSSPPHeadless after runs).
   #1 (2026-11-23) Vita: black screen at boot, back to XMB; PPSSPP fine. Fix candidate (2026-11-24,
   `insert.move_buffers`): the 156 KB BSS growth pushed the fixed 16000 KB newlib heap 156 KB higher into the user

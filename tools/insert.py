@@ -39,6 +39,7 @@ HOOKS = {
     0x088677F4: "01003126758d0108", 0x08867A58: "02003126758d0108",  # pre-parser column step + loop jump
     0x088748A0: "80ffbd275000b0af",  # printer entry: new-string flag
     0x08871BFC: "23206500c21704002110440043a80200", 0x08871C98: "23184300",  # popup frame = pixel width
+    0x088CAA08: "21200000",  # sceImposeSetLanguageMode language arg (HOME quit dialog, issue #2)
 }
 _ASM = (ROOT / "asm" / "vwf.asm").read_text(encoding="utf-8")
 FREE_ASM = tuple(int(re.search(r"^%s\s+equ\s+(0x[0-9A-Fa-f]+)" % k, _ASM, re.M).group(1), 16) - DATA_HS

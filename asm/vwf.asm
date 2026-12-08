@@ -84,6 +84,11 @@ FREE_END   equ 0x089303E4                ; end of the font (cell 0x836, BOOT.BIN
 .org 0x08871C98
     move    v1, s5                       ; was subu v1, v0, v1 (16 * s5 - 4 * s5)
 
+; HOME-menu quit dialog: the boot code calls sceImposeSetLanguageMode(0 = Japanese, 0 = circle OK) (issue #2).
+; English text, circle still OK.
+.org 0x088CAA08
+    li      a0, 1                        ; was move a0, zero (then move a1, zero; jal at 0x088CAA14)
+
 .headersize 0x08803F40                   ; .data: RAM = file + 0x08803F40
 .org FREE_START
 vwf_newstr:

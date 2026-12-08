@@ -489,7 +489,8 @@ def patched():
     log = OUT / "log.json"
     if not log.exists() or json.loads(log.read_text()).get("hash") != src_hash():
         build()
-    return {f"/PSP_GAME/USRDIR/{m}": (OUT / m).read_bytes() for m in MOVIES}
+    # op1 ships unedited (D27, issue #2: still lagged on a PSP-3000 at QP 34); op1 build kept for a later retry
+    return {f"/PSP_GAME/USRDIR/{m}": (OUT / m).read_bytes() for m in MOVIES if m != "op1.pmf"}
 
 
 if __name__ == "__main__":
