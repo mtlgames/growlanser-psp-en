@@ -215,7 +215,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   2026-12-08 (D26). Reporter: better, still lags at 3 s, 48 s (edited span starts 49.0 s), 1:02-1:05 (unedited bytes).
   -> D27 (build da7c8bc8): op1 shipped unedited (pmflogo.patched skips it), plus (c) HOME quit dialog English
   (sceImposeSetLanguageMode a0=1 at 0x088CAA08; PPSSPP has no HOME dialog, so unverified there). Smoke OK.
-  **Next:** user OK to post a second test patch + comment; ask the reporter to compare 3 s / 1:02 with the clean JP. Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
+  Pre-release `issue2-test2` (test2_op1_unedited_clean_jp.xdelta, build da7c8bc8, owner token) + comment posted
+  2026-12-08 (D28); waiting for the reporter (lag times, clean-JP comparison, HOME dialog). Tooling note: the skill's psp.py passes `--ppge`, which the current QA fork rejects; workaround
   = a .cmd wrapper that drops it, passed as `--emu` / `PPSSPP_HEADLESS` (kill leftover PPSSPPHeadless after runs).
   #1 (2026-11-23) Vita: black screen at boot, back to XMB; PPSSPP fine. Fix candidate (2026-11-24,
   `insert.move_buffers`): the 156 KB BSS growth pushed the fixed 16000 KB newlib heap 156 KB higher into the user
